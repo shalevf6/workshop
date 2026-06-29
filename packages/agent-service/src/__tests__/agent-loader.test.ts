@@ -18,7 +18,7 @@ describe("loadAgents", () => {
   it("loads a valid agent config from a markdown file", () => {
     const md = `---
 name: Test Bot
-model: claude-sonnet-4-20250514
+model: global.anthropic.claude-sonnet-4-6
 maxTokens: 512
 temperature: 0.5
 ---
@@ -31,7 +31,7 @@ You are a test bot.`;
     expect(agent).toBeDefined();
     expect(agent!.id).toBe("test-bot");
     expect(agent!.name).toBe("Test Bot");
-    expect(agent!.model).toBe("claude-sonnet-4-20250514");
+    expect(agent!.model).toBe("global.anthropic.claude-sonnet-4-6");
     expect(agent!.maxTokens).toBe(512);
     expect(agent!.temperature).toBe(0.5);
     expect(agent!.systemPrompt).toBe("You are a test bot.");
@@ -41,7 +41,7 @@ You are a test bot.`;
   it("applies default values for optional fields", () => {
     const md = `---
 name: Minimal Bot
-model: claude-haiku-4-5-20251001
+model: us.anthropic.claude-haiku-4-5-20251001-v1:0
 ---
 
 Hello.`;
@@ -55,7 +55,7 @@ Hello.`;
   it("parses topicBoundaries when present", () => {
     const md = `---
 name: Guarded Bot
-model: claude-sonnet-4-20250514
+model: global.anthropic.claude-sonnet-4-6
 topicBoundaries:
   allowed:
     - "coding"
@@ -77,7 +77,7 @@ You are guarded.`;
 
   it("skips files missing required 'name' field", () => {
     const md = `---
-model: claude-sonnet-4-20250514
+model: global.anthropic.claude-sonnet-4-6
 ---
 
 No name.`;
@@ -111,7 +111,7 @@ No model.`;
     fs.writeFileSync(path.join(tmpDir, "readme.txt"), "not an agent");
     const md = `---
 name: Real Agent
-model: claude-sonnet-4-20250514
+model: global.anthropic.claude-sonnet-4-6
 ---
 
 Real.`;
@@ -124,7 +124,7 @@ Real.`;
   it("parses avatar when present", () => {
     const md = `---
 name: Custom Bot
-model: claude-sonnet-4-20250514
+model: global.anthropic.claude-sonnet-4-6
 avatar:
   emoji: "🎨"
   color: "#fd79a8"
@@ -140,7 +140,7 @@ Custom bot.`;
   it("applies default avatar when not specified", () => {
     const md = `---
 name: No Avatar Bot
-model: claude-sonnet-4-20250514
+model: global.anthropic.claude-sonnet-4-6
 ---
 
 No avatar.`;
@@ -154,7 +154,7 @@ No avatar.`;
     saveAgent(tmpDir, "my-bot", {
       id: "my-bot",
       name: "My Bot",
-      model: "claude-sonnet-4-20250514",
+      model: "global.anthropic.claude-sonnet-4-6",
       maxTokens: 512,
       temperature: 0.5,
       systemPrompt: "You are my bot.",
@@ -164,7 +164,7 @@ No avatar.`;
     const agents = loadAgents(tmpDir);
     const agent = agents.get("my-bot")!;
     expect(agent.name).toBe("My Bot");
-    expect(agent.model).toBe("claude-sonnet-4-20250514");
+    expect(agent.model).toBe("global.anthropic.claude-sonnet-4-6");
     expect(agent.maxTokens).toBe(512);
     expect(agent.temperature).toBe(0.5);
     expect(agent.systemPrompt).toBe("You are my bot.");
@@ -175,7 +175,7 @@ No avatar.`;
     saveAgent(tmpDir, "guarded", {
       id: "guarded",
       name: "Guarded",
-      model: "claude-sonnet-4-20250514",
+      model: "global.anthropic.claude-sonnet-4-6",
       maxTokens: 1024,
       temperature: 0.7,
       systemPrompt: "Guarded bot.",
@@ -197,12 +197,12 @@ No avatar.`;
 
   it("saveAgent overwrites an existing file", () => {
     saveAgent(tmpDir, "bot", {
-      id: "bot", name: "Original", model: "claude-sonnet-4-20250514",
+      id: "bot", name: "Original", model: "global.anthropic.claude-sonnet-4-6",
       maxTokens: 1024, temperature: 0.7, systemPrompt: "Original prompt.",
       avatar: { emoji: "🤖", color: "#6c5ce7" },
     });
     saveAgent(tmpDir, "bot", {
-      id: "bot", name: "Updated", model: "claude-sonnet-4-20250514",
+      id: "bot", name: "Updated", model: "global.anthropic.claude-sonnet-4-6",
       maxTokens: 2048, temperature: 0.9, systemPrompt: "Updated prompt.",
       avatar: { emoji: "🎨", color: "#fd79a8" },
     });
@@ -216,7 +216,7 @@ No avatar.`;
 
   it("deleteAgent removes the file", () => {
     saveAgent(tmpDir, "doomed", {
-      id: "doomed", name: "Doomed", model: "claude-sonnet-4-20250514",
+      id: "doomed", name: "Doomed", model: "global.anthropic.claude-sonnet-4-6",
       maxTokens: 1024, temperature: 0.7, systemPrompt: "Gone soon.",
       avatar: { emoji: "💀", color: "#636e72" },
     });
@@ -232,7 +232,7 @@ No avatar.`;
   it("parses summaryInstruction from frontmatter", () => {
     const md = `---
 name: Test Agent
-model: claude-sonnet-4-20250514
+model: global.anthropic.claude-sonnet-4-6
 summaryInstruction: "Focus on action items and decisions."
 ---
 You are a test agent.`;
@@ -247,7 +247,7 @@ You are a test agent.`;
   it("summaryInstruction is undefined when not in frontmatter", () => {
     const md = `---
 name: Plain Agent
-model: claude-sonnet-4-20250514
+model: global.anthropic.claude-sonnet-4-6
 ---
 You are a plain agent.`;
     fs.writeFileSync(path.join(tmpDir, "test-plain.md"), md);
@@ -261,7 +261,7 @@ You are a plain agent.`;
   it("parses delegates field from frontmatter", () => {
     const md = `---
 name: Main Agent
-model: claude-sonnet-4-20250514
+model: global.anthropic.claude-sonnet-4-6
 delegates:
   - schedule-agent
   - weather-agent
@@ -278,7 +278,7 @@ You are a main agent.`;
     const config: typeof import("../services/agent-loader").AgentConfig = {
       id: "main-agent",
       name: "Main Agent",
-      model: "claude-sonnet-4-20250514",
+      model: "global.anthropic.claude-sonnet-4-6",
       maxTokens: 1024,
       temperature: 0.7,
       systemPrompt: "You are a main agent.",

@@ -2,7 +2,7 @@
 // but the package's exports map doesn't expose it under node16 module resolution.
 // Runtime works correctly. This compiles and tree-shakes the same as a named import.
 import dynamicIconImports from "lucide-react/dynamicIconImports";
-import type Anthropic from "@anthropic-ai/sdk";
+import type AnthropicBedrock from "@anthropic-ai/bedrock-sdk";
 
 const LUCIDE_NAMES = new Set(Object.keys(dynamicIconImports));
 const ICON_REGEX = /^(emoji:.+|lucide:[a-z0-9-]+)$/;
@@ -57,13 +57,13 @@ export function parseAndValidateIcon(raw: string): string | null {
  * 500ms delay between). Returns the validated icon string or null on failure.
  */
 export async function generateIcon(
-  client: Anthropic,
+  client: AnthropicBedrock,
   input: IconGenerationInput,
 ): Promise<string | null> {
   for (let attempt = 1; attempt <= MAX_ATTEMPTS; attempt++) {
     try {
       const resp = await client.messages.create({
-        model: "claude-haiku-4-5-20251001",
+        model: "us.anthropic.claude-haiku-4-5-20251001-v1:0",
         max_tokens: 30,
         messages: [{ role: "user", content: PROMPT(input) }],
       });

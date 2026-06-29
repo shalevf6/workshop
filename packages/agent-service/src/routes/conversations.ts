@@ -1,6 +1,6 @@
 import { Router } from "express";
 import type { Request, Response } from "express";
-import Anthropic from "@anthropic-ai/sdk";
+import AnthropicBedrock from "@anthropic-ai/bedrock-sdk";
 import { v4 as uuidv4 } from "uuid";
 import { Database } from "../services/database.js";
 import type { AgentConfig } from "../types.js";
@@ -8,10 +8,10 @@ import type { ToolService } from "../services/tool-service.js";
 import type { FileService } from "../services/file-service.js";
 import { generateIcon } from "../services/icon-generator.js";
 
-let anthropic: Anthropic | null = null;
-function getClient(): Anthropic {
+let anthropic: AnthropicBedrock | null = null;
+function getClient(): AnthropicBedrock {
   if (!anthropic) {
-    anthropic = new Anthropic();
+    anthropic = new AnthropicBedrock();
   }
   return anthropic;
 }
@@ -481,7 +481,7 @@ export function createConversationRouter(
           try {
             console.log(`[title] Generating title for conversation ${conversation.id}`);
             const titleResponse = await getClient().messages.create({
-              model: "claude-haiku-4-5-20251001",
+              model: "us.anthropic.claude-haiku-4-5-20251001-v1:0",
               max_tokens: 20,
               messages: [
                 {
@@ -561,7 +561,7 @@ export function createConversationRouter(
 
     try {
       const response = await getClient().messages.create({
-        model: "claude-haiku-4-5-20251001",
+        model: "us.anthropic.claude-haiku-4-5-20251001-v1:0",
         max_tokens: 200,
         messages: [
           {

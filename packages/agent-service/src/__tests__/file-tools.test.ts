@@ -8,7 +8,7 @@ import { createSearchFilesTool } from "../services/tools/search-files.js";
 import { createReadUserFileTool } from "../services/tools/read-user-file.js";
 import type { ToolContext } from "../services/tools/types.js";
 
-vi.mock("@anthropic-ai/sdk", () => ({
+vi.mock("@anthropic-ai/bedrock-sdk", () => ({
   default: vi.fn().mockImplementation(() => ({
     messages: {
       create: vi.fn().mockResolvedValue({

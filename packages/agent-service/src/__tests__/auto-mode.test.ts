@@ -30,7 +30,7 @@ let mockMessagesCreate = vi.fn().mockResolvedValue({
   content: [{ type: "text", text: "Weather Conversation" }],
 });
 
-vi.mock("@anthropic-ai/sdk", () => ({
+vi.mock("@anthropic-ai/bedrock-sdk", () => ({
   default: class {
     messages = {
       get stream() { return mockMessagesStream; },
@@ -53,7 +53,7 @@ let db: Database;
 const routerAgent: AgentConfig = {
   id: "router",
   name: "Auto Router",
-  model: "claude-haiku-4-5-20251001",
+  model: "us.anthropic.claude-haiku-4-5-20251001-v1:0",
   maxTokens: 512,
   temperature: 0,
   systemPrompt: "You are a router. Assign conversations to specialist agents.",
@@ -64,7 +64,7 @@ const routerAgent: AgentConfig = {
 const weatherAgent: AgentConfig = {
   id: "weather-agent",
   name: "Weather Agent",
-  model: "claude-sonnet-4-20250514",
+  model: "global.anthropic.claude-sonnet-4-6",
   maxTokens: 1024,
   temperature: 0.7,
   systemPrompt: "You are a weather specialist.",
@@ -291,17 +291,17 @@ describe("auto-mode: assign_agent as terminal tool", () => {
 describe("auto-mode: redirect-to-router bounce", () => {
   it("bounces travel → router → weather in a single HTTP turn after redirect", async () => {
     const travel: AgentConfig = {
-      id: "travel-agent", name: "Travel", model: "claude-sonnet-4-20250514", maxTokens: 100, temperature: 0.5,
+      id: "travel-agent", name: "Travel", model: "global.anthropic.claude-sonnet-4-6", maxTokens: 100, temperature: 0.5,
       systemPrompt: "Travel.",
       topicBoundaries: { allowed: ["flights"], blocked: ["weather"], boundaryMessage: "n/a" },
     };
     const router: AgentConfig = {
-      id: "router", name: "Auto", model: "claude-haiku-4-5-20251001", maxTokens: 100, temperature: 0,
+      id: "router", name: "Auto", model: "us.anthropic.claude-haiku-4-5-20251001-v1:0", maxTokens: 100, temperature: 0,
       systemPrompt: "Router.",
       tools: ["assign_agent"],
     };
     const weather: AgentConfig = {
-      id: "weather-agent", name: "Weather", model: "claude-sonnet-4-20250514", maxTokens: 100, temperature: 0.5,
+      id: "weather-agent", name: "Weather", model: "global.anthropic.claude-sonnet-4-6", maxTokens: 100, temperature: 0.5,
       systemPrompt: "Weather.",
     };
     const customAgents = new Map([

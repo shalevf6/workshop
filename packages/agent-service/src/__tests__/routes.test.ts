@@ -42,7 +42,7 @@ let mockMessagesCreate = vi.fn().mockResolvedValue({
   content: [{ type: "text", text: "Greeting Conversation" }],
 });
 
-vi.mock("@anthropic-ai/sdk", () => ({
+vi.mock("@anthropic-ai/bedrock-sdk", () => ({
   default: class {
     messages = {
       get stream() { return mockMessagesStream; },
@@ -143,7 +143,7 @@ function makeRequest(
 const testAgent: AgentConfig = {
   id: "test-bot",
   name: "Test Bot",
-  model: "claude-sonnet-4-20250514",
+  model: "global.anthropic.claude-sonnet-4-6",
   maxTokens: 1024,
   temperature: 0.7,
   systemPrompt: "You are a test bot.",
@@ -257,7 +257,7 @@ describe("POST /conversations/:id/messages", () => {
     const agentWithBoundaries: AgentConfig = {
       id: "product-bot",
       name: "Product",
-      model: "claude-sonnet-4-20250514",
+      model: "global.anthropic.claude-sonnet-4-6",
       maxTokens: 100,
       temperature: 0.5,
       systemPrompt: "You are a product assistant.",
@@ -373,17 +373,17 @@ describe("Tool execution loop", () => {
 describe("Redirect-to-router flow", () => {
   it("redirects from specialist to router and on to a new specialist in one turn", async () => {
     const travel: AgentConfig = {
-      id: "travel-agent", name: "Travel", model: "claude-sonnet-4-20250514", maxTokens: 100, temperature: 0.5,
+      id: "travel-agent", name: "Travel", model: "global.anthropic.claude-sonnet-4-6", maxTokens: 100, temperature: 0.5,
       systemPrompt: "You are a travel agent.",
       topicBoundaries: { allowed: ["flight booking"], blocked: ["weather"], boundaryMessage: "n/a" },
     };
     const router: AgentConfig = {
-      id: "router", name: "Auto", model: "claude-sonnet-4-20250514", maxTokens: 100, temperature: 0.5,
+      id: "router", name: "Auto", model: "global.anthropic.claude-sonnet-4-6", maxTokens: 100, temperature: 0.5,
       systemPrompt: "You are the router.",
       tools: ["assign_agent"],
     };
     const weather: AgentConfig = {
-      id: "weather-agent", name: "Weather", model: "claude-sonnet-4-20250514", maxTokens: 100, temperature: 0.5,
+      id: "weather-agent", name: "Weather", model: "global.anthropic.claude-sonnet-4-6", maxTokens: 100, temperature: 0.5,
       systemPrompt: "You are a weather agent.",
     };
 
@@ -464,11 +464,11 @@ describe("Redirect-to-router flow", () => {
 
   it("caps redirect_to_router at one call per HTTP turn", async () => {
     const a: AgentConfig = {
-      id: "agent-a", name: "A", model: "claude-sonnet-4-20250514", maxTokens: 100, temperature: 0.5,
+      id: "agent-a", name: "A", model: "global.anthropic.claude-sonnet-4-6", maxTokens: 100, temperature: 0.5,
       systemPrompt: "You are A.",
     };
     const router: AgentConfig = {
-      id: "router", name: "Auto", model: "claude-sonnet-4-20250514", maxTokens: 100, temperature: 0.5,
+      id: "router", name: "Auto", model: "global.anthropic.claude-sonnet-4-6", maxTokens: 100, temperature: 0.5,
       systemPrompt: "You are the router.",
       tools: ["assign_agent"],
     };
@@ -562,7 +562,7 @@ describe("Debug mode", () => {
 
     expect(res.body).toContain("event: debug_agent");
     expect(res.body).toContain('"agentId":"test-bot"');
-    expect(res.body).toContain('"model":"claude-sonnet-4-20250514"');
+    expect(res.body).toContain('"model":"global.anthropic.claude-sonnet-4-6"');
     expect(res.body).toContain("event: debug_stream");
     expect(res.body).toContain('"stopReason":"end_turn"');
     // Normal events should still be present

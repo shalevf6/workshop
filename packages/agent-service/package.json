@@ -11,7 +11,8 @@
     "test:watch": "vitest"
   },
   "dependencies": {
-    "@anthropic-ai/sdk": "^0.39.0",
+    "@anthropic-ai/bedrock-sdk": "^0.31.0",
+    "@anthropic-ai/sdk": "^0.107.0",
     "@mozilla/readability": "^0.6.0",
     "bcrypt": "^6.0.0",
     "better-sqlite3": "^12.8.0",

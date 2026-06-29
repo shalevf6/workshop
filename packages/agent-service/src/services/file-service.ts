@@ -1,19 +1,19 @@
 import fs from "node:fs";
 import path from "node:path";
 import crypto from "node:crypto";
-import Anthropic from "@anthropic-ai/sdk";
+import AnthropicBedrock from "@anthropic-ai/bedrock-sdk";
 import type { Database } from "./database.js";
 import type { FileRecord } from "../types.js";
 
 export class FileService {
   private db: Database;
   private uploadsDir: string;
-  private anthropic: Anthropic;
+  private anthropic: AnthropicBedrock;
 
   constructor(db: Database, uploadsDir: string) {
     this.db = db;
     this.uploadsDir = uploadsDir;
-    this.anthropic = new Anthropic();
+    this.anthropic = new AnthropicBedrock();
   }
 
   async saveFile(
@@ -125,7 +125,7 @@ export class FileService {
       : textContent;
 
     const response = await this.anthropic.messages.create({
-      model: "claude-haiku-4-5-20251001",
+      model: "us.anthropic.claude-haiku-4-5-20251001-v1:0",
       max_tokens: 200,
       messages: [
         {

@@ -1,6 +1,6 @@
 ---
 name: Auto
-model: claude-haiku-4-5-20251001
+model: us.anthropic.claude-haiku-4-5-20251001-v1:0
 maxTokens: 512
 temperature: 0.7
 avatar:

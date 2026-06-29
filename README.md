@@ -32,7 +32,7 @@ Agents are markdown files in `agents/` with a persona, model settings, optional 
 ```yaml
 ---
 name: Weather Agent
-model: claude-sonnet-4-20250514
+model: global.anthropic.claude-sonnet-4-6
 maxTokens: 1024
 temperature: 0.7
 avatar:

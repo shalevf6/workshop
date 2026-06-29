@@ -5,7 +5,7 @@ import type { AgentConfig } from "../types.js";
 const makeAgent = (overrides: Partial<AgentConfig> = {}): AgentConfig => ({
   id: "test-agent",
   name: "Test Agent",
-  model: "claude-sonnet-4-20250514",
+  model: "global.anthropic.claude-sonnet-4-6",
   maxTokens: 1024,
   temperature: 1.0,
   systemPrompt: "You are a test agent.",
@@ -35,7 +35,7 @@ describe("CopilotService", () => {
       expect(prompt).toContain("Weather Agent");
       expect(prompt).toContain("support-bot");
       expect(prompt).toContain("weather-agent");
-      expect(prompt).toContain("claude-sonnet-4-20250514");
+      expect(prompt).toContain("global.anthropic.claude-sonnet-4-6");
       expect(prompt).toContain("tools: browse_url");
       expect(prompt).toContain("delegates to: weather-agent");
     });
@@ -73,7 +73,7 @@ describe("CopilotService", () => {
 {
   "name": "My Bot",
   "systemPrompt": "You are a helpful bot.",
-  "model": "claude-haiku-4-5-20251001",
+  "model": "us.anthropic.claude-haiku-4-5-20251001-v1:0",
   "maxTokens": 512,
   "temperature": 0.7
 }
@@ -85,7 +85,7 @@ The agent is ready.`;
       expect(result).not.toBeNull();
       expect(result!.name).toBe("My Bot");
       expect(result!.systemPrompt).toBe("You are a helpful bot.");
-      expect(result!.model).toBe("claude-haiku-4-5-20251001");
+      expect(result!.model).toBe("us.anthropic.claude-haiku-4-5-20251001-v1:0");
       expect(result!.maxTokens).toBe(512);
       expect(result!.temperature).toBe(0.7);
     });
@@ -127,7 +127,7 @@ The agent is ready.`;
       const service = new CopilotService(new Map(), []);
       const result = service.extractAgentConfig(text);
       expect(result).not.toBeNull();
-      expect(result!.model).toBe("claude-sonnet-4-20250514");
+      expect(result!.model).toBe("global.anthropic.claude-sonnet-4-6");
       expect(result!.maxTokens).toBe(1024);
       expect(result!.temperature).toBe(0.7);
       expect(result!.avatar).toEqual({ emoji: "🤖", color: "#6c5ce7" });

@@ -49,7 +49,7 @@ export function createAgentsRouter(agents: Map<string, AgentConfig>, agentsDir: 
     const id = slugify(name);
     if (agents.has(id)) { res.status(409).json({ error: "Agent with this name already exists" }); return; }
     const config: AgentConfig = {
-      id, name: name.trim(), model: model || "claude-sonnet-4-20250514",
+      id, name: name.trim(), model: model || "global.anthropic.claude-sonnet-4-6",
       maxTokens: tokens, temperature: temp, systemPrompt: systemPrompt.trim(),
       avatar: { emoji: avatar?.emoji || "🤖", color: avatar?.color || "#6c5ce7" },
       topicBoundaries: topicBoundaries || undefined,

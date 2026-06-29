@@ -10,7 +10,7 @@ import type { AgentConfig } from "../types.js";
 import type { AvailableToolInfo } from "../services/copilot-service.js";
 
 // Mock Anthropic SDK to avoid real API calls
-vi.mock("@anthropic-ai/sdk", () => {
+vi.mock("@anthropic-ai/bedrock-sdk", () => {
   return {
     default: vi.fn().mockImplementation(() => ({
       messages: {
@@ -67,7 +67,7 @@ function makeRequest(
 function writeSeedAgent(name: string, id: string) {
   const md = `---
 name: ${name}
-model: claude-sonnet-4-20250514
+model: global.anthropic.claude-sonnet-4-6
 maxTokens: 1024
 temperature: 0.7
 avatar:

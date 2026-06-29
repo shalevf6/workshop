@@ -8,7 +8,7 @@ function makeAgent(id: string, overrides: Partial<AgentConfig> = {}): AgentConfi
   return {
     id,
     name: id.replace(/-/g, " "),
-    model: "claude-sonnet-4-20250514",
+    model: "global.anthropic.claude-sonnet-4-6",
     maxTokens: 1024,
     temperature: 0.7,
     systemPrompt: "Test agent.",

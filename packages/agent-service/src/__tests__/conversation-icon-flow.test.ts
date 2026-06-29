@@ -27,7 +27,7 @@ vi.mock("playwright", () => ({
 let mockMessagesStream = vi.fn();
 let mockMessagesCreate = vi.fn();
 
-vi.mock("@anthropic-ai/sdk", () => ({
+vi.mock("@anthropic-ai/bedrock-sdk", () => ({
   default: class {
     messages = {
       get stream() { return mockMessagesStream; },
@@ -121,7 +121,7 @@ function makeAgent(id: string, overrides: Partial<AgentConfig> = {}): AgentConfi
   return {
     id,
     name: id,
-    model: "claude-sonnet-4-20250514",
+    model: "global.anthropic.claude-sonnet-4-6",
     maxTokens: 1024,
     temperature: 0.7,
     systemPrompt: `You are ${id}.`,

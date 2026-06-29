@@ -10,7 +10,7 @@ const mockCreate = vi.fn().mockResolvedValue({
   content: [{ type: "text", text: "A summary of the uploaded document." }],
 });
 
-vi.mock("@anthropic-ai/sdk", () => ({
+vi.mock("@anthropic-ai/bedrock-sdk", () => ({
   default: vi.fn().mockImplementation(() => ({
     messages: { create: mockCreate },
   })),
@@ -73,7 +73,7 @@ describe("FileService", () => {
     });
 
     it("falls back to default description when Haiku fails", async () => {
-      const Anthropic = (await import("@anthropic-ai/sdk")).default;
+      const Anthropic = (await import("@anthropic-ai/bedrock-sdk")).default;
       vi.mocked(Anthropic).mockImplementationOnce(() => ({
         messages: { create: vi.fn().mockRejectedValue(new Error("API error")) },
       }) as any);

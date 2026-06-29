@@ -47,7 +47,7 @@ function makeRequest(
 function writeSeedAgent(name: string, id: string) {
   const md = `---
 name: ${name}
-model: claude-sonnet-4-20250514
+model: global.anthropic.claude-sonnet-4-6
 maxTokens: 1024
 temperature: 0.7
 avatar:
@@ -85,7 +85,7 @@ describe("GET /agents", () => {
     expect(json[0]).toEqual({
       id: "test-bot",
       name: "Test Bot",
-      model: "claude-sonnet-4-20250514",
+      model: "global.anthropic.claude-sonnet-4-6",
       avatar: { emoji: "🤖", color: "#6c5ce7" },
       hasGuardrails: false,
       delegates: [],
@@ -117,7 +117,7 @@ describe("POST /agents", () => {
     const res = await makeRequest(app, "POST", "/agents", {
       name: "New Bot",
       systemPrompt: "You are new.",
-      model: "claude-sonnet-4-20250514",
+      model: "global.anthropic.claude-sonnet-4-6",
       maxTokens: 512,
       temperature: 0.5,
       avatar: { emoji: "🎯", color: "#00b894" },
@@ -156,7 +156,7 @@ describe("POST /agents", () => {
     const res = await makeRequest(app, "POST", "/agents", { name: "Minimal", systemPrompt: "Minimal bot." });
     expect(res.status).toBe(201);
     const json = JSON.parse(res.body);
-    expect(json.model).toBe("claude-sonnet-4-20250514");
+    expect(json.model).toBe("global.anthropic.claude-sonnet-4-6");
     expect(json.maxTokens).toBe(1024);
     expect(json.temperature).toBe(0.7);
     expect(json.avatar).toEqual({ emoji: "🤖", color: "#6c5ce7" });
@@ -174,7 +174,7 @@ describe("PUT /agents/:id", () => {
     writeSeedAgent("Old Name", "old-name");
     const app = buildApp();
     const res = await makeRequest(app, "PUT", "/agents/old-name", {
-      name: "New Name", systemPrompt: "Updated prompt.", model: "claude-sonnet-4-20250514",
+      name: "New Name", systemPrompt: "Updated prompt.", model: "global.anthropic.claude-sonnet-4-6",
       maxTokens: 2048, temperature: 0.3, avatar: { emoji: "🎨", color: "#fd79a8" },
     });
     expect(res.status).toBe(200);

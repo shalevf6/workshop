@@ -8,7 +8,7 @@ import { Database } from "../services/database.js";
 import { FileService } from "../services/file-service.js";
 import { createFilesRouter } from "../routes/files.js";
 
-vi.mock("@anthropic-ai/sdk", () => ({
+vi.mock("@anthropic-ai/bedrock-sdk", () => ({
   default: vi.fn().mockImplementation(() => ({
     messages: {
       create: vi.fn().mockResolvedValue({

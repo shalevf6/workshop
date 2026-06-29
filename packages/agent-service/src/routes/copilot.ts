@@ -1,14 +1,14 @@
 import { Router } from "express";
 import type { Request, Response } from "express";
-import Anthropic from "@anthropic-ai/sdk";
+import AnthropicBedrock from "@anthropic-ai/bedrock-sdk";
 import { CopilotService } from "../services/copilot-service.js";
 import type { AvailableToolInfo } from "../services/copilot-service.js";
 import { loadAgents, saveAgent } from "../services/agent-loader.js";
 import type { AgentConfig } from "../types.js";
 
-let anthropic: Anthropic | null = null;
-function getClient(): Anthropic {
-  if (!anthropic) anthropic = new Anthropic();
+let anthropic: AnthropicBedrock | null = null;
+function getClient(): AnthropicBedrock {
+  if (!anthropic) anthropic = new AnthropicBedrock();
   return anthropic;
 }
 
@@ -75,7 +75,7 @@ export function createCopilotRouter(
 
     try {
       const stream = getClient().messages.stream({
-        model: "claude-sonnet-4-20250514",
+        model: "global.anthropic.claude-sonnet-4-6",
         max_tokens: 4096,
         system: systemPrompt,
         messages: claudeMessages,
