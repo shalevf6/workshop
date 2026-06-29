@@ -1,20 +1,13 @@
 import { Router } from "express";
 import type { Request, Response } from "express";
-import Anthropic from "@anthropic-ai/sdk";
+import type Anthropic from "@anthropic-ai/sdk";
 import { v4 as uuidv4 } from "uuid";
 import { Database } from "../services/database.js";
 import type { AgentConfig } from "../types.js";
 import type { ToolService } from "../services/tool-service.js";
 import type { FileService } from "../services/file-service.js";
 import { generateIcon } from "../services/icon-generator.js";
-
-let anthropic: Anthropic | null = null;
-function getClient(): Anthropic {
-  if (!anthropic) {
-    anthropic = new Anthropic();
-  }
-  return anthropic;
-}
+import { createLLMClient } from "../services/llm-client.js";
 
 export function createConversationRouter(
   agents: Map<string, AgentConfig>,
@@ -23,6 +16,16 @@ export function createConversationRouter(
   fileService?: FileService
 ): Router {
   const router = Router();
+
+  // Memoized LLM client. The agents map is passed through so the mock client
+  // (develop-mock branch) can pick a valid specialist for Auto-mode routing.
+  let anthropic: Anthropic | null = null;
+  function getClient(): Anthropic {
+    if (!anthropic) {
+      anthropic = createLLMClient({ agents });
+    }
+    return anthropic;
+  }
 
   function verifyOwnership(conversationId: string, userId: string): boolean {
     const ownerId = db.getConversationOwnerId(conversationId);

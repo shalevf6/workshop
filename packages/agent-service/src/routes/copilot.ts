@@ -1,6 +1,7 @@
 import { Router } from "express";
 import type { Request, Response } from "express";
-import Anthropic from "@anthropic-ai/sdk";
+import type Anthropic from "@anthropic-ai/sdk";
+import { createLLMClient } from "../services/llm-client.js";
 import { CopilotService } from "../services/copilot-service.js";
 import type { AvailableToolInfo } from "../services/copilot-service.js";
 import { loadAgents, saveAgent } from "../services/agent-loader.js";
@@ -8,7 +9,7 @@ import type { AgentConfig } from "../types.js";
 
 let anthropic: Anthropic | null = null;
 function getClient(): Anthropic {
-  if (!anthropic) anthropic = new Anthropic();
+  if (!anthropic) anthropic = createLLMClient();
   return anthropic;
 }
 

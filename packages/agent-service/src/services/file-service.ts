@@ -1,7 +1,8 @@
 import fs from "node:fs";
 import path from "node:path";
 import crypto from "node:crypto";
-import Anthropic from "@anthropic-ai/sdk";
+import type Anthropic from "@anthropic-ai/sdk";
+import { createLLMClient } from "./llm-client.js";
 import type { Database } from "./database.js";
 import type { FileRecord } from "../types.js";
 
@@ -13,7 +14,7 @@ export class FileService {
   constructor(db: Database, uploadsDir: string) {
     this.db = db;
     this.uploadsDir = uploadsDir;
-    this.anthropic = new Anthropic();
+    this.anthropic = createLLMClient();
   }
 
   async saveFile(
